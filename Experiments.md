@@ -174,13 +174,14 @@ Options are address and port (P2P) for mainnet, address and port (P2P) for bsafe
 
 Deploy the full node (bitcoind) and the SPV node (bitcoinj).
 
-## Consensus
+## Consensus (TBD)
 
 1. Current consensus in the bsafe.network
 2. bsafe.network + changing pow hash
 3. bsafe.network + changing pow hash + enabling archiveHash
 
-## Combination of a node and a consensus
+## Combination of a node and a consensus (TBD)
+
 
 The following six kinds of nodes should be worked simultaneously.
 
@@ -191,7 +192,7 @@ The following six kinds of nodes should be worked simultaneously.
 * (S2) SPV node & consensus 2
 * (S3) SPV node & consensus 3
 
-## Assignment of nodes
+## Assignment of nodes (TBD)
 
 |Node name|Classification|Administrator|IP address|P2P port number|RPC port number|
 |-------|----|-----|---------|------------|------------|
