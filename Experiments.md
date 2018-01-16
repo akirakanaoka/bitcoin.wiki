@@ -164,3 +164,168 @@ Change the following part in the same manner as described above.
 
 ##### txrelay
 
+
+Using tools/target/txrelay.jar, transfer a transaction similar to a transaction in the mainnet to the bsafenet.
+
+* Start the bitcoind in the mainnet.
+* Start the bitcoind in the bsafenet (The wallet and the rpc shall be enebled).
+
+```
+$ java -jar tools/target/txrelay.jar 192.168.1.1 8333 localhost 20002 user pass
+```
+
+Options are address and port (P2P) for mainnet, address and port (P2P) for bsafenet, rpc user name and rpc password.
+
+## Node
+
+Deploy the full node (bitcoind) and the SPV node (bitcoinj).
+
+## Consensus
+
+1. Current consensus in the bsafe.network
+2. bsafe.network + changing pow hash
+3. bsafe.network + changing pow hash + enabling archiveHash
+
+## Combination of a node and a consensus
+
+The following six kinds of nodes should be worked simultaneously.
+
+* (F1) full node & consensus 1
+* (F2) full node & consensus 2
+* (F3) full node & consensus 3
+* (S1) SPV node & consensus 1
+* (S2) SPV node & consensus 2
+* (S3) SPV node & consensus 3
+
+## Assignment of nodes
+
+|Node name|Classification|Administrator|IP address|P2P port number|RPC port number|
+|-------|----|-----|---------|------------|------------|
+|F1-a|F1|John Doe|192.168.1.1|10000|10001|
+|S1-a|S1|Jane Smith|192.168.1.2|10000|na|
+
+# Experimental procedure
+
+## Timeline
+
+1. At first, all nodes run under the consensus(1).
+2. Checking the height of the chain, determine timing of next hard fork.
+ * Determine when pow hash should be changed (e.g.: when the height reached 1000).
+2. Update a part of nodes and make them run under consensus(2).
+ * They shall be run before the height reaches 1000.
+ * Since the value 1000 have to be hard-coded, the height need to be determined before the code is modified.
+3. Confirm if hard fork is generated.
+ * Inquire any block after the 1000th to each node and confirm that they differ from each other.
+4. Determine the parameter for the next hard fork in the same manner as above.
+5. Update a part of nodes and make them run under consensus(3).
+ * Hard-code the height at which archive hash should be started to add, how many blocks to be integrated at once, and how many times to be repeated.
+3. Confirm if hard fork is generated.
+
+## Preparation of network measurement
+
+Person in charge: Administrator of a node to be measured
+
+## First deployment of full node (F1, F2, F3)
+
+Person in charge: Administrator of each node
+
+Create a data directory and a configuration file.
+```
+$ mkdir F1-a
+$ vi F1-a/bitcoin.conf
+```
+
+## First deployment of SPV node(S1, S2, S3)
+
+Person in charge: Administrator of each node
+
+Create a data directory and execute (????)
+```
+$ mkdir S1-a
+$ cd S1-a
+$ java -jar ...
+```
+
+## Configuration of the mining
+
+Person in charge: Administrator of each node
+
+Execute (????) at proper interval by using the cron.
+```
+$ bitcoin-cli ... generate 1 100000
+```
+
+## Execute txrelay
+
+Person in charge: Someone
+
+## Confirm the P2P network is connected properly.
+
+Person in charge: Administrator of each node
+
+```
+$ bitcoin-cli ... getpeers
+```
+
+If you save the result, a graph of the P2P network can be drawn later.
+It's better to confirm it from time to time, for example after restart.
+
+## Leave for a while
+
+## Determine the timing to generate a hard fork
+
+Person in charge: Someone
+
+## Update the source code for the hard fork
+
+Person in charge: kikuchi
+
+## Second deployment of full node (F2, F3)
+
+Person in charge: Administrator of each node
+
+Stop the old client and start the binary of new version.
+Use the data file as it is.
+
+## Second deployment of SPV node(S2, S3)
+
+Person in charge: Administrator of each node
+
+Stop the old client and start the binary of new version.
+Use the data file as it is.
+
+## Leave for a while
+
+## Confirm if the hard fork is generated
+
+Person in charge: Administrator of each node
+
+## Leave for a while
+
+## Determine the timing to generate a hard fork
+
+Person in charge: Someone
+
+## Update the source code for the hard fork
+
+Person in charge: kikuchi
+
+## Third deployment of full node(F3)
+
+Person in charge: Administrator of each node
+
+Stop the old client and start the binary of new version.
+Use the data file as it is.
+
+## Third deployment of SPV node(S3)
+
+Person in charge: Administrator of each node
+
+## Leave for a while
+
+## Confirm if the hard fork is generated
+
+Person in charge: Administrator of each node
+
+Stop the old client and start the binary of new version.
+Use the data file as it is.
