@@ -69,3 +69,46 @@ $ bitcoin/src/bitcoin-cli -datadir=data-1 generate 1
 ```
 
 ##### Update bitcoind consensus
+Edit consensus because it is hard-coded in the source code.
+
+```
+$ vi bitcoin/src/chainparams.cpp
+```
+
+```
+class CBSafeNetParams : public CChainParams {
+public:
+    CBSafeNetParams() {
+
+...
+
+
+            consensus.nNewPoWHashStartHeight = -1;
+
+            // Consensus::ArchiveHashParams archive;
+            // archive.nStartHeight = 300;
+            // archive.nBlocksPerHash = 10;
+            // archive.nBlocks = 20;
+            // consensus.vArchiveHashes.push_back(archive);
+
+    }
+
+```
+
+* Set the height at which pow hash should be changed as nNewPoWHashStartHeight.
+* Specify the height to set archiveHash and uncomment the commented out lines.
+
+### bitcoinj
+
+Modifications to the original bitcoinj (SPV node).
+
+* GitHub URL (TBD)
+  * tag 201712xx(TBD): The modified version which should be deployed first.
+  * tag 201801xx(TBD): The modified version which should be deployed secondly to a part of nodes.
+  * tag 201801xx(TBD): The modified version which should be deployed lastly to a part of nodes.
+
+Programs included
+* wallet-tool.jar
+* txrelay.jar
+
+#### Build
