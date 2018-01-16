@@ -112,3 +112,55 @@ Programs included
 * txrelay.jar
 
 #### Build
+
+```
+$ sudo apt-get install maven
+```
+
+Extract the source code(gained from git? tgz?)
+
+```
+$ cd bitcoinj
+$ mvn package
+```
+
+#### Configuration
+
+Use tools/target/wallet-tool.jar
+
+Create the wallet
+```
+$ java -jar tools/target/wallet-tool.jar --net=BSAFENET --peers=127.0.0.1:20001 create
+```
+
+wallet file is generated
+
+Synchronization of the chain
+```
+$ java -jar tools/target/wallet-tool.jar --net=BSAFENET --peers=127.0.0.1:20001 sync
+```
+
+bsafenet.chain file is generated
+
+Display the status
+```
+$ java -jar tools/target/wallet-tool.jar --net=BSAFENET --peers=127.0.0.1:20001 dump
+```
+
+##### Update bitcoinj consensus
+
+core/src/main/java/org/bitcoinj/params/BSafeNetParams.java
+
+Change the following part in the same manner as described above.
+```
+        newPoWHashStartHeight = -1;
+
+        //archiveHashParameters = new ArchiveHashParameters[1];
+        //archiveHashParameters[0] = new ArchiveHashParameters();
+        //archiveHashParameters[0].startHeight = 140;
+        //archiveHashParameters[0].blocksPerHash = 10;
+        //archiveHashParameters[0].nBlocks = 5;
+```
+
+##### txrelay
+
