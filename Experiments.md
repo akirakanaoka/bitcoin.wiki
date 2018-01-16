@@ -35,7 +35,7 @@ Option of the configure
   * If there is no existing data file using old bdb, it's easy to use a new version of bdb with this option.
 
 #### Configuration
-``
+```
 $ mkdir data-1
 ```
 
