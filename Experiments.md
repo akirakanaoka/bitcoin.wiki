@@ -32,7 +32,7 @@ For more information, see https://github.com/bitcoin/bitcoin/blob/master/doc/bui
 
 Option of the configure
 * --with-incompatible-bdb
- * If there is no existing data file using old bdb, it's easy to use a new version of bdb with this option.
+  * If there is no existing data file using old bdb, it's easy to use a new version of bdb with this option.
 
 #### Configuration
 ``
