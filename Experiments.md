@@ -35,3 +35,37 @@ Option of the configure
  * If there is no existing data file using old bdb, it's easy to use a new version of bdb with this option.
 
 #### Configuration
+``
+$ mkdir data-1
+```
+
+Create bitcoin.conf
+```
+$ cat data-1/bitcoin.conf
+bsafenet=true
+dnsseed=0
+upnp=0
+
+# change followings depend on network
+port=19000
+rpcport=19001
+connect=127.0.0.1:19002
+
+server=1
+rpcallowip=0.0.0.0/0
+
+rpcuser=user
+rpcpassword=password
+```
+
+start bitcoind
+```
+$ bitcoin/src/bitcoind -datadir=data-1
+```
+
+execute command by bitcoin-cli
+```
+$ bitcoin/src/bitcoin-cli -datadir=data-1 generate 1
+```
+
+##### Update bitcoind consensus
